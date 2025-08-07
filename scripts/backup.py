@@ -28,6 +28,7 @@ def make_backup(source: str, dest: str):
     archive_name = os.path.join(dest, f"backup_{timestamp}.tar.gz")
     logging.info(f"Creating backup of {source} → {archive_name}")
     with tarfile.open(archive_name, "w:gz") as tf:
+        import pdb; pdb.set_trace()
         tf.add(source, arcname=os.path.basename(source))
     logging.info("Backup completed successfully.")
     return archive_name
